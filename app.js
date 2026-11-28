@@ -626,7 +626,7 @@ function initBrowseListeners() {
         updBrowse()
     })
 
-    // Category filter (event delegation via classList.contains)
+    // Category filter
     $('#filter-category-list').addEventListener('change', (e) => {
         if (!e.target.classList.contains('category-checkbox')) return
         const category = e.target.value
@@ -638,7 +638,7 @@ function initBrowseListeners() {
         updBrowse()
     })
 
-    // Rating filter (loop + e.currentTarget.dataset from Lab 9a/9b)
+    // Rating filter
     const ratingOptions = document.querySelectorAll('#filter-rating-list .rating-option')
     for (let option of ratingOptions) {
         option.addEventListener('click', (e) => {
@@ -681,7 +681,7 @@ function initBrowseListeners() {
     // Clear All
     $('#clear-all-btn').addEventListener('click', clearAllFilters)
 
-    // Navigate to single product or add to cart (event delegation via classList.contains)
+    // Navigate to single product or add to cart
     $('#browse-grid').addEventListener('click', (e) => {
         if (e.target.classList.contains('browse-card-img') || e.target.classList.contains('browse-card-title')) {
             const productId = Number(e.target.dataset.id)
@@ -901,7 +901,7 @@ function initCategory() {
     renderCategories()
 }
 
-/* Populate all unique categories using Set and product thumbnails */
+// Populate all unique categories using Set and product thumbnails 
 function renderCategories() {
     const grid = $('#category-grid')
     const template = $('#category-card-template')
@@ -930,7 +930,7 @@ function renderCategories() {
     }
 }
 
-/* Clicking a category card opens Browse filtered to that category */
+// Clicking a category card opens Browse filtered to that category
 function openCategory(e) {
     const selectedCategory = e.currentTarget.dataset.category
 
